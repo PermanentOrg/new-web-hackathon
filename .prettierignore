@@ -1,0 +1,7 @@
+dist
+node_modules
+.angular
+storybook-static
+package-lock.json
+e2e/test-results
+e2e/playwright-report

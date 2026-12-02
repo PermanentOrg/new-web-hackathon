@@ -1,0 +1,40 @@
+@use '@angular/material' as mat;
+@use './styles/design-tokens';
+
+html {
+	height: 100%;
+	@include mat.theme(
+		(
+			color: (
+				primary: mat.$azure-palette,
+				tertiary: mat.$blue-palette,
+			),
+			typography: (
+				plain-family: design-tokens.$font-family,
+				brand-family: design-tokens.$font-family,
+			),
+			density: 0,
+		)
+	);
+}
+
+body {
+	color-scheme: light;
+	margin: 0;
+	height: 100%;
+	background-color: var(--pw-color-page-background);
+	color: var(--pw-color-blue-900);
+	font: var(--pw-font-body-regular);
+}
+
+.visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+	border: 0;
+}
