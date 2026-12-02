@@ -1,0 +1,28 @@
+<pw-widget-card
+	icon="checklist"
+	[heading]="checklistHeadline().heading"
+	[subheading]="checklistHeadline().subheading"
+	[loadStatus]="checklistLoadState().status"
+	errorMessage="We couldn't load your checklist."
+	(retryRequested)="retryRequested.emit()"
+>
+	<ul class="checklist">
+		@for (checklistItem of checklistItemsCompletedFirst(); track checklistItem.id) {
+			<li
+				class="checklist__item"
+				[class.checklist__item--completed]="checklistItem.completed"
+			>
+				<mat-icon class="checklist__item-icon" aria-hidden="true">{{
+					checklistItem.icon
+				}}</mat-icon>
+				<span class="checklist__item-title">{{ checklistItem.title }}</span>
+				@if (checklistItem.completed) {
+					<span class="checklist__done-badge">
+						<mat-icon aria-hidden="true">check_circle</mat-icon>
+						<span class="visually-hidden">Done</span>
+					</span>
+				}
+			</li>
+		}
+	</ul>
+</pw-widget-card>

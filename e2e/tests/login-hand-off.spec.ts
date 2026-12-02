@@ -2,11 +2,11 @@ import { expect, test } from '@playwright/test';
 import { LEGACY_APP_LOGIN_PATH, NEW_APP_DASHBOARD_PATH } from '../support/e2e-environment';
 
 test.describe('login hand-off', () => {
-	test('a logged-in user stays in the new app without logging in again', async ({ page }) => {
+	test('a logged-in user lands on My Dashboard without logging in again', async ({ page }) => {
 		await page.goto(NEW_APP_DASHBOARD_PATH);
-		await page.waitForLoadState('networkidle');
 
-		await expect(page).toHaveURL(/\/next\/$/);
+		await expect(page).toHaveURL(/\/next\/dashboard$/);
+		await expect(page.getByRole('heading', { level: 1, name: 'My Dashboard' })).toBeVisible();
 	});
 
 	test.describe('without a session', () => {

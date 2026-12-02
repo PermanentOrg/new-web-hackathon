@@ -16,6 +16,13 @@ html {
 			density: 0,
 		)
 	);
+	@include mat.card-overrides(
+		(
+			elevated-container-color: var(--pw-color-white),
+			elevated-container-shape: 24px,
+			elevated-container-elevation: var(--pw-shadow-widget),
+		)
+	);
 }
 
 body {
