@@ -1,0 +1,87 @@
+<mat-sidenav-container class="app-shell">
+	<mat-sidenav
+		#navigationDrawer
+		class="app-shell__navigation"
+		[mode]="isHandsetLayout() ? 'over' : 'side'"
+		[opened]="!isHandsetLayout()"
+	>
+		<div class="app-shell__navigation-layout">
+			<div class="app-shell__brand">
+				<img
+					class="app-shell__brand-logo"
+					ngSrc="permanent-logo.png"
+					width="40"
+					height="30"
+					alt=""
+					priority
+				/>
+				<span class="app-shell__brand-name">Permanent.org</span>
+			</div>
+			<hr class="app-shell__navigation-divider app-shell__navigation-divider--below-brand" />
+			<mat-nav-list class="app-shell__navigation-list" aria-label="Main navigation">
+				@for (navigationItem of mainNavigationItems; track navigationItem.label) {
+					@switch (navigationItem.destination.kind) {
+						@case ('in-app-route') {
+							<a
+								mat-list-item
+								[routerLink]="navigationItem.destination.routerLink"
+								routerLinkActive
+								#inAppLinkState="routerLinkActive"
+								[activated]="inAppLinkState.isActive"
+								(click)="closeNavigationDrawerOnHandset(navigationDrawer)"
+							>
+								<mat-icon matListItemIcon aria-hidden="true">{{
+									navigationItem.icon
+								}}</mat-icon>
+								<span matListItemTitle>{{ navigationItem.label }}</span>
+							</a>
+						}
+						@case ('legacy-app-page') {
+							<a mat-list-item [href]="navigationItem.destination.href">
+								<mat-icon matListItemIcon aria-hidden="true">{{
+									navigationItem.icon
+								}}</mat-icon>
+								<span matListItemTitle>{{ navigationItem.label }}</span>
+							</a>
+						}
+						@case ('external-page') {
+							<a
+								mat-list-item
+								[href]="navigationItem.destination.href"
+								target="_blank"
+								rel="noopener noreferrer"
+							>
+								<mat-icon matListItemIcon aria-hidden="true">{{
+									navigationItem.icon
+								}}</mat-icon>
+								<span matListItemTitle>{{ navigationItem.label }}</span>
+							</a>
+						}
+					}
+				}
+			</mat-nav-list>
+			<hr class="app-shell__navigation-divider" />
+			<pw-navigation-account-menu
+				[currentAccountLoadState]="currentAccountFacade.currentAccountLoadState()"
+			/>
+		</div>
+	</mat-sidenav>
+	<mat-sidenav-content class="app-shell__content">
+		@if (isHandsetLayout()) {
+			<mat-toolbar class="app-shell__toolbar">
+				<button
+					matIconButton
+					type="button"
+					aria-label="Open navigation menu"
+					(click)="navigationDrawer.open()"
+				>
+					<mat-icon aria-hidden="true">menu</mat-icon>
+				</button>
+				<span>Permanent.org</span>
+			</mat-toolbar>
+		}
+		<main class="app-shell__main">
+			<router-outlet />
+		</main>
+	</mat-sidenav-content>
+</mat-sidenav-container>

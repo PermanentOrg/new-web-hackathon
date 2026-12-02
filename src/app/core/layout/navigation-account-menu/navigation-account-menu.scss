@@ -1,0 +1,67 @@
+:host {
+	display: block;
+}
+
+.navigation-account-menu__trigger {
+	display: flex;
+	gap: 16px;
+	align-items: center;
+	width: 100%;
+	padding: 0;
+	color: var(--pw-color-white);
+	text-align: left;
+	cursor: pointer;
+	background: none;
+	border: none;
+	border-radius: 8px;
+
+	&:focus-visible {
+		outline: 2px solid var(--pw-color-white);
+		outline-offset: 4px;
+	}
+}
+
+.navigation-account-menu__avatar {
+	display: flex;
+	flex-shrink: 0;
+	align-items: center;
+	justify-content: center;
+	width: 40px;
+	height: 40px;
+	background: var(--pw-color-white-8);
+	border-radius: 50%;
+
+	mat-icon {
+		font-size: 20px;
+		width: 20px;
+		height: 20px;
+	}
+}
+
+.navigation-account-menu__identity {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	min-width: 0;
+}
+
+.navigation-account-menu__name,
+.navigation-account-menu__email {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.navigation-account-menu__name {
+	font: var(--pw-font-body-medium);
+}
+
+.navigation-account-menu__email {
+	font: var(--pw-font-small-regular);
+	color: var(--pw-color-white-50);
+}
+
+.navigation-account-menu__caret {
+	flex-shrink: 0;
+	color: var(--pw-color-white-32);
+}

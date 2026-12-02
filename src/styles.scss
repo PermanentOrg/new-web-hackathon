@@ -1,0 +1,78 @@
+@use '@angular/material' as mat;
+@use './styles/design-tokens';
+
+html {
+	height: 100%;
+	@include mat.theme(
+		(
+			color: (
+				primary: mat.$azure-palette,
+				tertiary: mat.$blue-palette,
+			),
+			typography: (
+				plain-family: design-tokens.$font-family,
+				brand-family: design-tokens.$font-family,
+			),
+			density: 0,
+		)
+	);
+	@include mat.card-overrides(
+		(
+			elevated-container-color: var(--pw-color-white),
+			elevated-container-shape: 24px,
+			elevated-container-elevation: var(--pw-shadow-widget),
+		)
+	);
+}
+
+body {
+	color-scheme: light;
+	margin: 0;
+	height: 100%;
+	background-color: var(--pw-color-page-background);
+	color: var(--pw-color-blue-900);
+	font: var(--pw-font-body-regular);
+}
+
+.visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+	border: 0;
+}
+
+// Menu panels render in an overlay outside their component, so their styles have to be global.
+.pw-navigation-account-menu-panel {
+	width: calc(var(--pw-navigation-width) - 2 * var(--pw-navigation-padding));
+	// Lifts the panel above the side menu's divider.
+	margin-bottom: calc(var(--pw-navigation-gap) + var(--pw-navigation-divider-width));
+
+	// The icon-size token only sizes the icon's box, so the glyph needs the same size to avoid clipping.
+	.mat-icon {
+		font-size: var(--mat-menu-item-icon-size);
+		font-variation-settings: 'wght' 700;
+	}
+
+	@include mat.menu-overrides(
+		(
+			container-color: var(--pw-color-white),
+			container-shape: 12px,
+			container-elevation-shadow: var(--pw-shadow-menu),
+			item-label-text-color: var(--pw-color-blue-900),
+			item-label-text-font: design-tokens.$font-family,
+			item-label-text-size: 14px,
+			item-label-text-weight: 400,
+			item-label-text-line-height: 24px,
+			item-label-text-tracking: 0,
+			item-icon-color: var(--pw-color-blue-600),
+			item-icon-size: 20px,
+			item-hover-state-layer-color: var(--pw-color-blue-900-6),
+			item-focus-state-layer-color: var(--pw-color-blue-900-10),
+		)
+	);
+}
