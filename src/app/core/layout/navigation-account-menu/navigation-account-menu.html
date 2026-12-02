@@ -1,0 +1,23 @@
+<button
+	class="navigation-account-menu__trigger"
+	type="button"
+	aria-label="Account menu"
+	[matMenuTriggerFor]="accountMenu"
+>
+	<span class="navigation-account-menu__avatar">
+		<mat-icon aria-hidden="true">person</mat-icon>
+	</span>
+	<span class="navigation-account-menu__identity">
+		<span class="navigation-account-menu__name">{{ displayName() }}</span>
+		@if (emailAddress(); as visibleEmailAddress) {
+			<span class="navigation-account-menu__email">{{ visibleEmailAddress }}</span>
+		}
+	</span>
+	<mat-icon class="navigation-account-menu__caret" aria-hidden="true">arrow_drop_up</mat-icon>
+</button>
+<mat-menu #accountMenu="matMenu" yPosition="above" class="pw-navigation-account-menu-panel">
+	<a mat-menu-item [href]="accountSettingsUrl">
+		<mat-icon aria-hidden="true">settings</mat-icon>
+		<span>Account settings</span>
+	</a>
+</mat-menu>

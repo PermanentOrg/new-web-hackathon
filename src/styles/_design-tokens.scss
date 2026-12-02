@@ -17,11 +17,19 @@ $font-family: 'Usual, Roboto, system-ui, sans-serif';
 	--pw-color-white-16: rgb(255 255 255 / 16%);
 	--pw-color-white-32: rgb(255 255 255 / 32%);
 	--pw-color-white-50: rgb(255 255 255 / 50%);
+	--pw-color-blue-900-6: rgb(19 27 74 / 6%);
+	--pw-color-blue-900-10: rgb(19 27 74 / 10%);
 
 	--pw-gradient-purple-yellow: linear-gradient(135deg, #8d0085 0%, #ff9400 100%);
 	--pw-gradient-navigation: linear-gradient(148.8deg, #131b4a 0%, #364493 100%);
 
 	--pw-shadow-widget: 0 1px 0 0 rgb(0 0 0 / 4%), 0 12px 4px -8px rgb(0 0 0 / 2%);
+	--pw-shadow-menu: 0 8px 24px rgb(19 27 74 / 16%);
+
+	--pw-navigation-width: 320px;
+	--pw-navigation-padding: 24px;
+	--pw-navigation-gap: 24px;
+	--pw-navigation-divider-width: 1px;
 
 	--pw-font-body-regular: 400 14px / 24px #{$font-family};
 	--pw-font-body-medium: 600 14px / 24px #{$font-family};

@@ -1,0 +1,100 @@
+@use '@angular/material' as mat;
+
+:host {
+	display: block;
+	height: 100%;
+}
+
+.app-shell {
+	height: 100%;
+	background: var(--pw-color-page-background);
+}
+
+.app-shell__navigation {
+	width: var(--pw-navigation-width);
+	background: var(--pw-gradient-navigation);
+	border-right: none;
+	border-radius: 0;
+}
+
+.app-shell__navigation-layout {
+	display: flex;
+	flex-direction: column;
+	gap: var(--pw-navigation-gap);
+	box-sizing: border-box;
+	min-height: 100%;
+	padding: var(--pw-navigation-padding);
+}
+
+.app-shell__brand {
+	display: flex;
+	gap: 16px;
+	align-items: center;
+	height: 48px;
+}
+
+.app-shell__brand-name {
+	font: var(--pw-font-body-medium);
+	color: var(--pw-color-brand-orange);
+}
+
+.app-shell__navigation-divider {
+	width: 100%;
+	margin: 0;
+	border: none;
+	border-top: var(--pw-navigation-divider-width) solid var(--pw-color-white-16);
+}
+
+.app-shell__navigation-divider--below-brand {
+	margin-block: 8px;
+}
+
+// Rows are 48px tall with no gap, which keeps Figma's 24px label + 24px gap rhythm.
+.app-shell__navigation-list {
+	flex: 1;
+	margin: -12px 0;
+	padding: 0;
+
+	@include mat.list-overrides(
+		(
+			list-item-one-line-container-height: 48px,
+			list-item-container-shape: 8px,
+			list-item-label-text-size: 14px,
+			list-item-label-text-weight: 400,
+			list-item-label-text-line-height: 24px,
+			list-item-label-text-tracking: 0,
+			list-item-label-text-color: var(--pw-color-blue-200),
+			list-item-hover-label-text-color: var(--pw-color-white),
+			list-item-focus-label-text-color: var(--pw-color-white),
+			list-item-leading-icon-color: var(--pw-color-white),
+			list-item-hover-leading-icon-color: var(--pw-color-white),
+			list-item-leading-icon-size: 20px,
+			list-item-leading-icon-start-space: 10px,
+			list-item-leading-icon-end-space: 26px,
+			active-indicator-color: var(--pw-color-white-8),
+			active-indicator-shape: 8px,
+			list-item-hover-state-layer-color: var(--pw-color-white),
+			list-item-focus-state-layer-color: var(--pw-color-white),
+		)
+	);
+}
+
+.app-shell__toolbar {
+	position: sticky;
+	top: 0;
+	z-index: 1;
+	background: var(--pw-gradient-navigation);
+	color: var(--pw-color-white);
+
+	button {
+		color: var(--pw-color-white);
+	}
+}
+
+.app-shell__main {
+	padding: 40px;
+
+	@media (width < 960px) {
+		padding: 24px 16px;
+	}
+}

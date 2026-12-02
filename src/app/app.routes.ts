@@ -5,6 +5,7 @@ export const routes: Routes = [
 	{
 		path: '',
 		canActivate: [authenticatedGuard],
+		loadComponent: () => import('./core/layout/app-shell').then((module) => module.AppShell),
 		children: [
 			{ path: '', pathMatch: 'full', redirectTo: 'dashboard' },
 			{
