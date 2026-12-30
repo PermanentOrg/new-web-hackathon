@@ -69,6 +69,7 @@
 					},
 					"defaultConfiguration": "development",
 					"options": {
+						"host": "127.0.0.1",
 						"port": 4300,
 						"servePath": "/next/",
 						"allowedHosts": ["local.permanent.org"]
